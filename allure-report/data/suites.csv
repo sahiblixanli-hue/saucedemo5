@@ -1,0 +1,4 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","11559","Successful login","","2026-07-06","failed","2026-07-06","","Login functionality","Successful login",""
+"","2782","Login with invalid password","","2026-07-06","passed","2026-07-06","","Login functionality","Login with invalid password",""
+"","3127","Login with locked user","","2026-07-06","passed","2026-07-06","","Login functionality","Login with locked user",""
