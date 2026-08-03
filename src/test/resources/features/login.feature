@@ -1,4 +1,4 @@
-Feature: Login functionality
+  Feature: Login functionality
 
   Scenario: Successful login
     Given User is on Login page
