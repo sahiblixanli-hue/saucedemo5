@@ -47,7 +47,7 @@ public class LoginTest {
     @Then("User should be redirected to Inventory page")
     public void userShouldBeRedirectedToInventoryPage() {
         Assert.assertEquals(
-                "https://www.saucedemo.com/inventory.htmд",
+                "https://www.saucedemo.com/inventory.html",
                 loginPage.getCurrentUrl()
         );
     }
