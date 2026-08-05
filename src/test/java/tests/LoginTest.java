@@ -27,7 +27,21 @@ public class LoginTest {
 
         loginPage = new LoginPage(driver);
         loginPage.openLoginPage();
+
+
     }
+    @Given("user logs in with valid credentials")
+    public void userLogsInWithValidCredentials() {
+        driver = new ChromeDriver();
+        driver.manage().window().maximize();
+
+        loginPage = new LoginPage(driver);
+        loginPage.openLoginPage();
+        loginPage.enterUsername("standard_user");
+        loginPage.enterPassword("secret_sauce");
+        loginPage.clickLoginButton();
+    }
+
 
     @When("User enters username {string}")
     public void userEntersUsername(String username) {

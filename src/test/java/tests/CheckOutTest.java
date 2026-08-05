@@ -8,7 +8,8 @@ public class CheckOutTest{
 
     private WebDriver driver;
 
-    public void CheckOut(WebDriver driver) {
+    public CheckOutTest(WebDriver driver) {
+
         this.driver = driver;
     }
 

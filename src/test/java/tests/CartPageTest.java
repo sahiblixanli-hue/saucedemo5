@@ -7,7 +7,7 @@ public class CartPageTest {
 
     private WebDriver driver;
 
-    public void CartPage(WebDriver driver) {
+    public CartPageTest(WebDriver driver) {
 
         this.driver = driver;
     }
