@@ -1,0 +1,105 @@
+# Cucumber + Selenium Test Automation Framework (saucedemo5)
+
+This project is a UI test automation framework built with **Selenium WebDriver**, **Cucumber (BDD)**,
+and a **TestNG/JUnit runner**. It is designed to test the "Login", "Cart", and "Checkout" functionalities
+of the SauceDemo website. The Page Object Model (POM) design pattern is used.
+
+## Tech Stack
+
+- Java
+- Maven
+- Selenium WebDriver
+- Cucumber (BDD, .feature files)
+- Allure Report (for test reporting)
+
+## Project Structure
+
+saucedemo5/
+├── allure-report/
+├── .mvn/
+├── src/
+│   ├── main/
+│   │   └── java/
+│   │       ├── org.example/
+│   │       │   └── Main.java
+│   │       └── pages/
+│   │           ├── BasePage.java          # Common WebDriver/WebDriverWait methods (click, sendKeys,
+                                             getText)
+│   │           └── LoginPage.java         # Page object for the login page
+│   └── test/
+│       ├── java/
+│       │   ├── runners/
+│       │   │   └── TestRunner.java        # Cucumber test runner
+│       │   └── tests/
+│       │       ├── CartPageTest.java
+│       │       ├── CartSteps.java
+│       │       ├── CheckoutSteps.java
+│       │       ├── CheckOutTest.java
+│       │       └── LoginTest.java
+│       └── resources/
+│           └── features/
+│               ├── cart.feature
+│               ├── checkout.feature
+│               └── login.feature
+├── .gitignore
+├── pom.xml
+└── README.md
+
+## Configuration
+
+`BasePage.java` is the common base class for all page objects:
+
+- A WebDriver instance is passed in through the constructor
+- `WebDriverWait` is configured with a 10-second timeout (`Duration.ofSeconds(10)`)
+- Common helper methods: `click()`, `sendKeys()`, `getText()` — each uses `ExpectedConditions`
+to wait for the element to reach the appropriate state (clickable, visible)
+
+## Test Structure (BDD)
+
+Tests are written using Cucumber .feature files and implemented in the corresponding Steps classes:
+
+| Feature File | Corresponding Steps/Test Class | Purpose |
+|---|---|---|
+| login.feature | LoginTest | User login scenarios |
+| cart.feature | CartPageTest / CartSteps | Add/remove items from cart scenarios |
+| checkout.feature | CheckoutSteps / CheckOutTest | Order completion scenarios |
+
+Tests are executed via `TestRunner.java` (Cucumber runner).
+
+## Running the Tests
+
+Run the following command from the project root:
+
+mvn clean test
+
+To run only the TestRunner:
+
+mvn test -Dtest=TestRunner
+
+## Reports (Allure Report)
+
+To view the Allure report after running tests:
+
+mvn allure:serve
+
+or check the previously generated report in the `allure-report/` folder.
+
+## Requirements
+
+- JDK 8+ (fully compatible with JDK 21)
+- Maven 3.6+
+- Chrome/Firefox browser and the corresponding WebDriver (manual driver setup may be required
+if Selenium Manager is not used)
+- Allure command-line tool (to view reports locally)
+
+## Future Improvements
+
+- [ ] Add a separate Hooks class for explicit driver setup/teardown (@Before/@After)
+- [ ] Configuration for parallel test execution
+- [ ] CI/CD pipeline (GitHub Actions) integration
+- [ ] Store test data (login credentials, etc.) in a separate config file
+
+---
+
+This README was generated based on the visible project structure. Please adjust the pom.xml,
+dependency versions, and specific feature scenarios to match your actual project.
